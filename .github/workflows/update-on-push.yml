@@ -24,6 +24,9 @@ concurrency:
 # @config-manager:start workflow-permissions
 # @config-manager:end workflow-permissions
 
+permissions:
+  contents: read
+
 jobs:
   update_on_push_job:
     # @config-manager:start update-on-push-job

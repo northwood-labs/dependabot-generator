@@ -34,7 +34,7 @@ jobs:
     steps:
       # @config-manager:start harden-runner
       - name: Harden Runner
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         # @config-manager:end harden-runner
         # @config-manager:start step-security-hosts
         with:
@@ -177,7 +177,7 @@ jobs:
 
       # @config-manager:start goreleaser-app-token
       - name: Fetch temporary app token for job
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: gh_token
         with:
           client-id: ${{ vars.GORELEASER_CLIENT_ID }}
@@ -189,7 +189,7 @@ jobs:
 
       # @config-manager:start setup-go
       - name: Install Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
           check-latest: true
@@ -199,11 +199,11 @@ jobs:
       # @config-manager:end setup-go
 
       - name: Install Cosign
-        uses: step-security/cosign-installer@7d5ca7d0ecba292387fa6f81cde2c05e53a2a6d7 # v4.1.2
+        uses: step-security/cosign-installer@7eabe06ab43b288a5a840b4df320caecc0e3d597 # v4.1.4
 
       # @config-manager:start goreleaser
       - name: Run GoReleaser
-        uses: step-security/goreleaser-action@0b0370b85341e59c5eca041619966f53c80fbd41 # v7.2.3
+        uses: step-security/goreleaser-action@e91207bb836a83eca7cb8b2e61024bcb6dc3c458 # v7.3.0
         env:
           GITHUB_TOKEN: ${{ steps.gh_token.outputs.token }}
           GORELEASER_KEY: ${{ secrets.GORELEASER_KEY }}
